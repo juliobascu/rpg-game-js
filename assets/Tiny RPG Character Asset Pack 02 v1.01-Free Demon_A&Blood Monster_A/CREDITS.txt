@@ -1,0 +1,58 @@
+ANOMALÍA / REBORN — assets externos
+
+Arte de mundo anterior: Kenney, Roguelike/RPG pack
+https://kenney.nl/assets/roguelike-rpg-pack
+Licencia: Creative Commons CC0 1.0.
+Archivos en assets/kenney/rpg/.
+
+Entorno actual: Kenmi, Cute Fantasy RPG (versión gratuita)
+https://kenmi-art.itch.io/cute-fantasy-rpg
+Licencia de la versión gratuita: solo proyectos no comerciales.
+Se pueden modificar. No se pueden redistribuir ni revender.
+Archivos en assets/Cute_Fantasy_Free/Cute_Fantasy_Free/.
+
+Sprites del personaje: Game Endeavor, Mystic Woods 2.2 (versión gratuita)
+https://game-endeavor.itch.io/mystic-woods
+Licencia de la versión gratuita: solo proyectos no comerciales.
+Archivos en assets/mystic_woods_free_2.2/.
+
+Interfaz: Kenney, UI Pack - Pixel Adventure
+https://kenney.nl/assets/ui-pack-pixel-adventure
+Licencia: Creative Commons CC0 1.0.
+Archivos en assets/kenney_ui-pack-pixel-adventure/.
+
+Sonidos de interfaz: Kenney, Interface Sounds
+https://kenney.nl/assets/interface-sounds
+Licencia: Creative Commons CC0 1.0.
+Archivos en sounds/kenney_interface-sounds/.
+
+Sonidos de juego: Kenney, RPG Audio
+https://kenney.nl/assets/rpg-audio
+Licencia: Creative Commons CC0 1.0.
+Archivos en sounds/kenney_rpg-audio/.
+
+Magia y efectos: untied games, Super Pixel Effects Gigapack (versión gratuita v3.0.0)
+https://untiedgames.itch.io/super-pixel-effects-gigapack
+Solo se usan las animaciones marcadas como gratuitas.
+Archivos en assets/Super Pixel Effects Gigapack (Free Version) v3.0.0/.
+
+Monstruos nuevos: Zerie, Tiny RPG Character Asset Pack 02 (Demon_A y Blood Monster_A, versión gratuita)
+https://zerie.itch.io/tiny-rpg-character-asset-pack-02
+Se pueden usar en proyectos personales y comerciales. No se pueden redistribuir.
+Archivo en assets/Tiny RPG Character Asset Pack 02 v1.01-Free Demon_A&Blood Monster_A.zip.
+
+Entorno adicional: pack local Free Enviroment
+Archivo en assets/Free Enviroment.zip.
+El juego lo abre al iniciar y usa sus árboles, suelos y props cuando el nombre del archivo lo permite.
+
+Interfaz de menús: Craftpix, Free Animated Magic Book
+https://craftpix.net/freebies/free-animated-magic-book-pixel-art-asset-pack/
+La mochila, la pausa, el mapa, los encargos y la clase se abren sobre el libro.
+Archivos en assets/craftpix-net-809047-free-animated-magic-book-pixel-art-asset-pack/.
+
+Props de mundo: Craftpix, Free Rocks and Stones y Top-Down Crystals.
+https://craftpix.net/freebies/free-rocks-and-stones-top-down-pixel-art/
+https://craftpix.net/freebies/top-down-crystals-pixel-art/
+Licencia: uso libre en proyectos propios. No redistribuir los assets sueltos.
+
+

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121f">
+  <title>ANOMALÍA — Reborn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="stage" id="game-layout">
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="960" height="600" aria-label="Mundo del juego"></canvas>
+        <div class="canvas-shade"></div>
+        <div class="game-toast" id="toast" role="status"></div>
+        <div class="interaction-prompt" id="interaction-prompt"></div>
+        <div class="touch-controls" aria-label="Controles táctiles">
+          <div class="dpad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div>
+          <div class="touch-actions"><button data-action="attack">ATACAR</button><button data-action="power">PODER</button><button data-action="interact">USAR</button><button data-action="skill-0">R</button><button data-action="skill-1">F</button><button data-action="skill-2">C</button></div>
+        </div>
+
+        <header class="hud-player gold-panel">
+          <div class="character-portrait"><div class="portrait-sprite"></div><span>Nv. <b id="level">01</b></span></div>
+          <div class="character-meta">
+            <h1 id="hero-name">EL DESCONOCIDO</h1>
+            <p id="hero-title">Aventurero</p>
+            <div class="resource"><div class="meter hp-meter"><i id="hp-fill"></i></div><b id="hp-text">120 / 120</b></div>
+            <div class="resource"><div class="meter mp-meter"><i id="mp-fill"></i></div><b id="mp-text">60 / 60</b></div>
+            <div class="xp-track"><div id="xp-fill"></div></div>
+            <div class="stat-row"><div><span>ATQ</span><b id="stat-atk">18</b></div><div><span>DEF</span><b id="stat-def">8</b></div><div><span>ORO</span><b id="gold-count">0</b></div><div><span>EXP</span><b><span id="xp-value">0</span>/<span id="xp-next">100</span></b></div></div>
+          </div>
+        </header>
+
+        <header class="hud-banner gold-panel">
+          <span class="banner-mark">▲</span>
+          <div>
+            <strong>ANOMALÍA / REBORN</strong>
+            <em id="location-label">PRADERAS DEL RENACER · NIVELES 1–5</em>
+          </div>
+        </header>
+
+        <aside class="hud-map">
+          <div class="hud-tools">
+            <span class="save-label" id="save-label">SIN PARTIDA</span>
+            <label class="music-volume">♪ <input id="music-volume" type="range" min="0" max="100" value="55" aria-label="Volumen de la música"></label>
+            <button class="icon-button" id="sound-toggle" title="Sonido" aria-label="Alternar efectos de sonido"><i class="ui-ico ico-sound"></i></button>
+            <button class="icon-button" id="help-button" title="Controles" aria-label="Controles">?</button>
+          </div>
+          <div class="minimap-ring">
+            <canvas id="minimap" width="128" height="128" aria-label="Minimapa"></canvas>
+            <b class="compass n">N</b><b class="compass e">E</b><b class="compass s">S</b><b class="compass w">W</b>
+            <span class="clock" id="clock-label">00:00</span>
+          </div>
+        </aside>
+
+        <aside class="hud-quests gold-panel">
+          <h3 class="hud-kicker"><i>!</i> MISIÓN PRINCIPAL</h3>
+          <h2 id="quest-title">EL UMBRAL DE ASTERIA</h2>
+          <p id="quest-description">Reúne fragmentos de éter y encuentra el portal que la diosa señaló.</p>
+          <div class="quest-progress-label"><span>FRAGMENTOS DE ÉTER</span><b><span id="shard-count">0</span> / 3</b></div>
+          <div class="quest-track"><i id="quest-fill"></i></div>
+          <h3 class="hud-kicker"><i>◆</i> MISIÓN SECUNDARIA</h3>
+          <div class="sidequest-note" id="sidequest-note">Habla con Mara para aceptar encargos.</div>
+          <h3 class="hud-kicker"><i>○</i> OBJETIVOS</h3>
+          <div class="quest-note" id="quest-note"><span class="note-dot"></span> Explora el sendero hacia el este.</div>
+        </aside>
+
+        <section class="hud-log gold-panel">
+          <div class="log-tabs">
+            <button type="button" class="is-on" data-dock="general">GENERAL</button>
+            <button type="button" data-dock="oficios">OFICIOS</button>
+            <button type="button" data-dock="equipo">EQUIPO</button>
+          </div>
+          <div class="dock-page is-on" data-dock-page="general"><div id="log-lines"></div></div>
+          <div class="dock-page" data-dock-page="oficios">
+            <div class="section-heading"><span>PROFESIONES</span><button class="tiny-button" id="professions-button">TALLER</button></div>
+            <div class="profession-rows">
+              <div><span>PESCA</span><b id="profession-fishing">Nv. 1</b><i><em id="profession-fishing-fill"></em></i></div>
+              <div><span>COCINA</span><b id="profession-cooking">Nv. 1</b><i><em id="profession-cooking-fill"></em></i></div>
+              <div><span>HIERBAS</span><b id="profession-herbalism">Nv. 1</b><i><em id="profession-herbalism-fill"></em></i></div>
+              <div><span>ALQUIMIA</span><b id="profession-alchemy">Nv. 1</b><i><em id="profession-alchemy-fill"></em></i></div>
+              <div><span>HERRERÍA</span><b id="profession-smithing">Nv. 1</b><i><em id="profession-smithing-fill"></em></i></div>
+            </div>
+            <div class="profession-places" id="profession-places">Orilla, fogón, hierbas, caldero y yunque</div>
+          </div>
+          <div class="dock-page" data-dock-page="equipo">
+            <div class="equipment-row"><div class="equip-icon weapon-icon">⚔</div><div><small>ARMA</small><b id="weapon-name">Puños de otro mundo</b></div><span class="equip-bonus" id="weapon-bonus">+0</span></div>
+            <div class="equipment-row"><div class="equip-icon relic-icon">◉</div><div><small>RELIQUIA</small><b id="relic-name">Espacio vacío</b></div><span class="equip-bonus" id="relic-bonus">—</span></div>
+            <div class="bag-summary"><span>MOCHILA</span><b id="bag-summary">0 objetos</b><span class="bag-slots" id="bag-slots"></span></div>
+            <div class="power-card" id="power-card">
+              <div class="power-name" id="power-name">AÚN NO ELEGIDO</div>
+              <p id="power-description">Tu destino espera el giro de la ruleta.</p>
+              <button class="power-mini-button" id="power-mini-button" disabled><span>✧</span> <span id="power-mini-label">PRIMERO, LA RULETA</span><kbd>Q</kbd></button>
+            </div>
+          </div>
+        </section>
+
+        <footer class="action-dock">
+          <div class="action-bar gold-panel">
+            <b class="bar-caption" id="class-name">CLASE · NIVEL 5</b>
+            <div class="bar-row">
+              <div class="hotbar" id="hotbar"></div>
+              <button class="action-button attack-button bar-slot" id="attack-button" title="Atacar"><small>␣</small><span class="button-glyph">✦</span></button>
+              <button class="action-button power-button bar-slot" id="power-button" title="Poder"><small>Q</small><span class="button-glyph">✧</span></button>
+              <button class="class-skill-slot bar-slot" id="class-skill-0" data-skill-slot="0" disabled><kbd>R</kbd><span class="skill-sigil">✦</span><span class="skill-copy"><b class="skill-name">SELLADO</b><small class="skill-hint">ELIGE CLASE EN NIV. 5</small></span></button>
+              <button class="class-skill-slot bar-slot" id="class-skill-1" data-skill-slot="1" disabled><kbd>F</kbd><span class="skill-sigil">◈</span><span class="skill-copy"><b class="skill-name">SELLADO</b><small class="skill-hint">SE DESBLOQUEA EN NIV. 7</small></span></button>
+              <button class="class-skill-slot bar-slot" id="class-skill-2" data-skill-slot="2" disabled><kbd>C</kbd><span class="skill-sigil">☄</span><span class="skill-copy"><b class="skill-name">SELLADO</b><small class="skill-hint">SE DESBLOQUEA EN NIV. 10</small></span></button>
+            </div>
+          </div>
+          <nav class="hud-dock" aria-label="Menú del aventurero">
+            <button id="inventory-button" title="Inventario"><span>▣</span><small>Inventario</small></button>
+            <button id="character-button" title="Personaje"><span>☺</span><small>Personaje</small></button>
+            <button id="quest-button" title="Misiones"><span>☰</span><small>Misiones</small></button>
+            <button id="map-button" title="Mapa"><span>◎</span><small>Mapa</small></button>
+            <button id="pause-button" title="Menú"><span>⚙</span><small>Menú</small></button>
+          </nav>
+        </footer>
+        <span id="gamepad-state" hidden>NO</span>
+      </div>
+    </section>
+
+    <div class="modal-layer" id="modal-layer" aria-live="polite"></div>
+    <div class="craft-layer hidden" id="craft-layer"></div>
+    <div class="inventory-overlay hidden" id="inventory-overlay">
+      <div class="inventory-window book-shell">
+        <div class="inventory-header"><div><span class="eyebrow">EQUIPO Y RECURSOS</span><h2>MOCHILA</h2></div><button class="close-button" id="inventory-close" aria-label="Cerrar">×</button></div>
+        <div class="inventory-tabs"><button class="selected"><i class="book-mark m0"></i>OBJETOS <span id="inventory-count">0</span></button><button id="gear-tab"><i class="book-mark m1"></i>EQUIPO</button><button id="stats-tab"><i class="book-mark m2"></i>ATRIBUTOS</button></div>
+        <div class="inventory-content" id="inventory-content"></div>
+        <div class="inventory-hint"><kbd>I</kbd> / <kbd>ESC</kbd> CERRAR <span>Los objetos se guardan automáticamente.</span></div>
+      </div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
